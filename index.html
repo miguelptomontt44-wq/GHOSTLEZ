@@ -37,16 +37,16 @@ button{background:#111c;color:#fff;border:1px solid #fff6;border-radius:6px;padd
 <section aria-label="Diapositiva 12.   FREAKSHOP IGUAL ES GRANDE PERO VA A ACORDE CON LA TEMATICA"><img data-src="assets/s12.webp" alt=""></section>
 <section aria-label="Diapositiva 13.  GRAFITI "><img data-src="assets/s13.webp" alt=""><img class="g" data-src="assets/grafiti.gif" alt="" style="left:15.560%;top:30.347%;width:68.881%;height:67.733%"></section>
 <section aria-label="Diapositiva 14.   "><img data-src="assets/s14.webp" alt=""></section>
-<section aria-label="Diapositiva 15.  MAKSIMILIAN KUZNETSOV (RED) "><img data-src="assets/s15.webp" alt=""></section>
+<section aria-label="Diapositiva 15.  MAKSIMILIAN KUZNETSOV (RED) "><img data-src="assets/s15.webp?v=3" alt=""><canvas class="fl" width="440" height="220" data-flag="uk" style="position:absolute;left:16.406%;top:71.389%;width:22.917%;height:20.370%"></canvas></section>
 <section aria-label="Diapositiva 16.  MAKSIMILIAN KUZNETSOV (RED) "><img data-src="assets/s16.webp" alt=""></section>
-<section aria-label="Diapositiva 17.  YAGO FOLEY "><img data-src="assets/s17.webp" alt=""></section>
+<section aria-label="Diapositiva 17.  YAGO FOLEY "><img data-src="assets/s17.webp?v=3" alt=""><canvas class="fl" width="440" height="220" data-flag="uk" style="position:absolute;left:16.406%;top:71.389%;width:22.917%;height:20.370%"></canvas></section>
 <section aria-label="Diapositiva 18.  YAGO FOLEY "><img data-src="assets/s18.webp" alt=""></section>
 <section aria-label="Diapositiva 19.   "><img data-src="assets/s19.webp" alt=""></section>
-<section aria-label="Diapositiva 20.  TONI DE LUCA "><img data-src="assets/s20.webp" alt=""></section>
+<section aria-label="Diapositiva 20.  TONI DE LUCA "><img data-src="assets/s20.webp?v=3" alt=""><canvas class="fl" width="440" height="220" data-flag="it" style="position:absolute;left:16.406%;top:71.389%;width:22.917%;height:20.370%"></canvas></section>
 <section aria-label="Diapositiva 21.  TONI DE LUCA "><img data-src="assets/s21.webp" alt=""></section>
-<section aria-label="Diapositiva 22.  ALEX COOPER "><img data-src="assets/s22.webp" alt=""></section>
+<section aria-label="Diapositiva 22.  ALEX COOPER "><img data-src="assets/s22.webp?v=3" alt=""><canvas class="fl" width="440" height="220" data-flag="de" style="position:absolute;left:16.406%;top:71.389%;width:22.917%;height:20.370%"></canvas></section>
 <section aria-label="Diapositiva 23.  ALEX COOPER "><img data-src="assets/s23.webp" alt=""></section>
-<section aria-label="Diapositiva 24.  ANDRÉI SAFONOV "><img data-src="assets/s24.webp" alt=""></section>
+<section aria-label="Diapositiva 24.  ANDRÉI SAFONOV "><img data-src="assets/s24.webp?v=3" alt=""><canvas class="fl" width="440" height="220" data-flag="ru" style="position:absolute;left:16.406%;top:71.389%;width:22.917%;height:20.370%"></canvas></section>
 <section aria-label="Diapositiva 25.  ANDRÉI SAFONOV "><img data-src="assets/s25.webp?v=2" alt=""></section>
 </main>
 <nav><button id="a" aria-label="Anterior">&#8249;</button><span id="n"></span><button id="b" aria-label="Siguiente">&#8250;</button><button id="m" aria-label="Música" aria-pressed="false" style="text-decoration:line-through">&#9834;</button><button id="f" aria-label="Pantalla completa">&#9974;</button></nav>
@@ -118,6 +118,28 @@ const first=e=>{
 addEventListener('click',first,true);addEventListener('keydown',first,true);
 btn.onclick=()=>set(!on);
 document.addEventListener('visibilitychange',()=>A&&(document.hidden?A.suspend():A.resume()));
+})();
+</script>
+<script>
+// Banderas ondeando
+(()=>{
+const list=[...document.querySelectorAll('canvas.fl')].map(cv=>{
+  const img=new Image();
+  img.onerror=()=>{img.onerror=null;img.src='flag_'+cv.dataset.flag+'.png'};
+  img.src='assets/flag_'+cv.dataset.flag+'.png';
+  return {cv,img,g:cv.getContext('2d')};
+});
+(function draw(t){
+  for(const {cv,img,g} of list){
+    if(!cv.parentElement.classList.contains('on')||!img.naturalWidth)continue;
+    g.clearRect(0,0,440,220);
+    for(let x=0;x<440;x+=2){
+      const y=Math.sin(x/45-t/260)*11*(.35+.65*x/440);
+      g.drawImage(img,x,0,2,180,x,20+y,2.5,180);
+    }
+  }
+  requestAnimationFrame(draw);
+})(0);
 })();
 </script>
 </body>
