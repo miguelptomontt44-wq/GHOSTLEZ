@@ -31,7 +31,7 @@ button{background:#111c;color:#fff;border:1px solid #fff6;border-radius:6px;padd
 <section aria-label="Diapositiva 6.      OPCION 1 DEL HQ"><img data-src="assets/s06.webp" alt=""></section>
 <section aria-label="Diapositiva 7.      OPCION 2 DEL HQ "><img data-src="assets/s07.webp" alt=""></section>
 <section aria-label="Diapositiva 8.      OPCION 3 DEL HQ "><img data-src="assets/s08.webp" alt=""></section>
-<section aria-label="Diapositiva 9.  SOLICITUD "><img data-src="assets/s09.webp" alt=""></section>
+<section aria-label="Diapositiva 9.  SOLICITUD "><img data-src="assets/s09.webp?v=2" alt=""></section>
 <section aria-label="Diapositiva 10.  1 2 3 TIENE 3 DISEÑOS ESTE INTERIOR, NUESTRO FAVORITO ES 2 Y 1 "><img data-src="assets/s10.webp" alt=""></section>
 <section aria-label="Diapositiva 11.  CARAGE 1 SALVAGE YARD ES SIMPLEMENTE UN GARAJE MAS ESTILO TALLER PERO COMO PERSONAL "><img data-src="assets/s11.webp" alt=""></section>
 <section aria-label="Diapositiva 12.   FREAKSHOP IGUAL ES GRANDE PERO VA A ACORDE CON LA TEMATICA"><img data-src="assets/s12.webp" alt=""></section>
@@ -47,9 +47,9 @@ button{background:#111c;color:#fff;border:1px solid #fff6;border-radius:6px;padd
 <section aria-label="Diapositiva 22.  ALEX COOPER "><img data-src="assets/s22.webp" alt=""></section>
 <section aria-label="Diapositiva 23.  ALEX COOPER "><img data-src="assets/s23.webp" alt=""></section>
 <section aria-label="Diapositiva 24.  ANDRÉI SAFONOV "><img data-src="assets/s24.webp" alt=""></section>
-<section aria-label="Diapositiva 25.  ANDRÉI SAFONOV "><img data-src="assets/s25.webp" alt=""></section>
+<section aria-label="Diapositiva 25.  ANDRÉI SAFONOV "><img data-src="assets/s25.webp?v=2" alt=""></section>
 </main>
-<nav><button id="a" aria-label="Anterior">&#8249;</button><span id="n"></span><button id="b" aria-label="Siguiente">&#8250;</button><button id="f" aria-label="Pantalla completa">&#9974;</button></nav>
+<nav><button id="a" aria-label="Anterior">&#8249;</button><span id="n"></span><button id="b" aria-label="Siguiente">&#8250;</button><button id="m" aria-label="Música" aria-pressed="false" style="text-decoration:line-through">&#9834;</button><button id="f" aria-label="Pantalla completa">&#9974;</button></nav>
 <script>
 const S=[...document.querySelectorAll('section')],D=document.getElementById('deck');
 let c=0,x=null,swiped=false;
@@ -75,6 +75,50 @@ onkeydown=e=>{
 };
 onhashchange=()=>go((+location.hash.slice(1)||1)-1);
 onhashchange();
+</script>
+<script>
+// Música ambiental generada en el navegador
+(()=>{
+const btn=document.getElementById('m');let A,master,timer,on=false;
+function init(){
+  A=new (window.AudioContext||window.webkitAudioContext)();
+  master=A.createGain();master.gain.value=0;master.connect(A.destination);
+  const lp=A.createBiquadFilter();lp.frequency.value=400;lp.connect(master);
+  [73.42,73.9,110].forEach((hz,i)=>{
+    const o=A.createOscillator(),g=A.createGain(),l=A.createOscillator(),d=A.createGain();
+    o.type='triangle';o.frequency.value=hz;g.gain.value=.12;
+    l.frequency.value=.05+i*.03;d.gain.value=.06;l.connect(d).connect(g.gain);
+    o.connect(g).connect(lp);o.start();l.start();
+  });
+  const echo=A.createDelay(2),fb=A.createGain();echo.delayTime.value=.7;fb.gain.value=.4;
+  echo.connect(fb).connect(echo);echo.connect(master);
+  const notes=[293.66,311.13,392,440,466.16,587.33];
+  (function pluck(){
+    if(on){
+      const o=A.createOscillator(),g=A.createGain(),n=A.currentTime;
+      o.frequency.value=notes[Math.random()*notes.length|0];
+      g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.12,n+.02);g.gain.exponentialRampToValueAtTime(.001,n+3);
+      o.connect(g);g.connect(master);g.connect(echo);o.start(n);o.stop(n+3.1);
+    }
+    timer=setTimeout(pluck,3000+Math.random()*4000);
+  })();
+}
+function set(v){
+  if(!A)init();
+  on=v;A.resume();
+  master.gain.setTargetAtTime(v?.25:0,A.currentTime,.8);
+  btn.style.textDecoration=v?'none':'line-through';
+  btn.setAttribute('aria-pressed',v);
+}
+const first=e=>{
+  if(e.target===btn)return;
+  removeEventListener('click',first,true);removeEventListener('keydown',first,true);
+  if(!A)set(true);
+};
+addEventListener('click',first,true);addEventListener('keydown',first,true);
+btn.onclick=()=>set(!on);
+document.addEventListener('visibilitychange',()=>A&&(document.hidden?A.suspend():A.resume()));
+})();
 </script>
 </body>
 </html>
