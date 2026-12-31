@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GHOSTLEZ</title>
+<script>
+addEventListener('error',e=>{const m=e.target,s=m.getAttribute&&m.getAttribute('src');if(m.tagName==='IMG'&&s&&s.startsWith('assets/'))m.src=s.slice(7)},true);
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;background:#000;overflow:hidden}
